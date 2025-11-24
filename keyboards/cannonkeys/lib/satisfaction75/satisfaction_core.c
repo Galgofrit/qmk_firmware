@@ -38,7 +38,7 @@ bool oled_wakeup_requested = false;
 uint32_t oled_sleep_timer;
 
 uint8_t encoder_value = 32;
-uint8_t encoder_mode = ENC_MODE_VOLUME;
+uint8_t encoder_mode = ENC_MODE_CUSTOM0;
 uint8_t enabled_encoder_modes = 0x1F;
 
 RTCDateTime last_timespec;
@@ -311,6 +311,7 @@ void custom_config_load(void){
 #ifdef DYNAMIC_KEYMAP_ENABLE
   read_custom_config(&oled_mode, EEPROM_DEFAULT_OLED_OFFSET, 1);
   read_custom_config(&enabled_encoder_modes, EEPROM_ENABLED_ENCODER_MODES_OFFSET, 1);
+  read_custom_config(&encoder_mode, EEPROM_DEFAULT_ENCODER_OFFSET, 1);
 #endif
 }
 
@@ -318,6 +319,7 @@ void eeconfig_init_kb_datablock(void) {
   uint8_t default_data[EECONFIG_KB_DATA_SIZE] = { 0 };
 
   default_data[EEPROM_ENABLED_ENCODER_MODES_OFFSET] = 0x1F;
+  default_data[EEPROM_DEFAULT_ENCODER_OFFSET] = ENC_MODE_CUSTOM0;
 
   eeconfig_update_kb_datablock(default_data, 0, sizeof(default_data));
 }

@@ -38,4 +38,5 @@
 // 1 for enabled encoder modes (1 byte)
 // 1 for OLED default mode (1 byte)
 // 6 for 3x custom encoder settings, left, right, and press (18 bytes)
-#define EECONFIG_KB_DATA_SIZE 20
+// 1 for default encoder mode (1 byte)
+#define EECONFIG_KB_DATA_SIZE 21
