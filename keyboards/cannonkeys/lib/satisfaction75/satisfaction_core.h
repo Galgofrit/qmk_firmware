@@ -35,6 +35,17 @@ enum encoder_modes {
   ENC_MODE_CLOCK_SET // This shouldn't be included in the default modes, so we put it after NUM_ENCODER_MODES
 };
 
+// Overridable from a keymap's config.h.
+#ifndef ENC_DEFAULT_ENABLED_MODES
+#    define ENC_DEFAULT_ENABLED_MODES 0x1F // VOL MED SCR BRT BKL
+#endif
+#ifndef ENC_DEFAULT_MODE
+#    define ENC_DEFAULT_MODE ENC_MODE_VOLUME
+#endif
+#ifndef ENC_MODE_CUSTOM0_LABEL
+#    define ENC_MODE_CUSTOM0_LABEL "CS0"
+#endif
+
 enum custom_encoder_behavior {
     ENC_CUSTOM_CW,
     ENC_CUSTOM_CCW,
@@ -44,6 +55,9 @@ enum custom_encoder_behavior {
 enum oled_modes {
   OLED_DEFAULT,
   OLED_TIME,
+#ifdef SATISFACTION_OLED_KEYMAP_MODE
+  OLED_KEYMAP, // drawn by the keymap's oled_render_keymap_mode()
+#endif
   OLED_OFF,
   _NUM_OLED_MODES
 };
@@ -94,6 +108,9 @@ void update_time_config(int8_t increment);
 void oled_request_wakeup(void);
 void oled_request_repaint(void);
 bool oled_task_needs_to_repaint(void);
+#ifdef SATISFACTION_OLED_KEYMAP_MODE
+void oled_render_keymap_mode(void);
+#endif
 
 void custom_config_load(void);
 

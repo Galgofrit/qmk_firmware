@@ -34,7 +34,7 @@ void post_encoder_mode_change(void){
 void change_encoder_mode(bool negative){
   pre_encoder_mode_change();
   if(enabled_encoder_modes == 0){
-    enabled_encoder_modes = 0x1F;
+    enabled_encoder_modes = ENC_DEFAULT_ENABLED_MODES;
   }
   do {
     if(negative){

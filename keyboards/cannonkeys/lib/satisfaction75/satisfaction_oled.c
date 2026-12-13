@@ -37,6 +37,11 @@ bool oled_task_kb(void) {
         case OLED_TIME:
             draw_clock();
             break;
+#ifdef SATISFACTION_OLED_KEYMAP_MODE
+        case OLED_KEYMAP:
+            oled_render_keymap_mode();
+            break;
+#endif
     }
     return false;
 }
@@ -134,7 +139,7 @@ static char* get_enc_mode(void) {
         case ENC_MODE_CLOCK_SET:
             return "CLK";
         case ENC_MODE_CUSTOM0:
-            return "CS0";
+            return ENC_MODE_CUSTOM0_LABEL;
         case ENC_MODE_CUSTOM1:
             return "CS1";
         case ENC_MODE_CUSTOM2:
